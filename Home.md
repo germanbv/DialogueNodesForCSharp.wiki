@@ -17,6 +17,8 @@ The installation might be a bit tricky and you need to rely on version control t
 7. Go to Project > Project Settings > Plugins and Enable Dialogue Nodes for C#.
 8. Done!
 
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/76d92706-d710-477a-bee1-26106b34b5fe)
+
 Copy the addons folder from the download to your project's root project.
 If you want to explore the ready-made examples, copy the examples folder as well.
 
@@ -25,12 +27,16 @@ If you want to explore the ready-made examples, copy the examples folder as well
 2. Now you can either create a new dialogue or open an existing one by clicking on File > New Tree or File > Open...
 3. Try opening one of the Resource files contained in the examples folder to learn how it works.
 
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/416ff742-fd61-4924-a301-3e03545e1c55)
+
 ## How to use it in your Game
 You can explore the Demo scene within the example folder to learn how to use this tool. However, usage is pretty straightforward:
 1. Instantiate a DialogueBox scene to get access to the dialogue manager.
 2. Make sure you call Initialize() from the DialogueManager class while loading your scene.
 3. Now you can run your dialogue by calling Start().
 4. (Optional) Start() accepts two parameters: a DialogueData file and a DialogueID, leaving these values blank will make the system read the default values defined in the DialogueBox exposed fields in the inspector, but you can always pass your own DialogueData or ID programmatically.
+
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/1d97b1ed-4784-4341-8a68-ef014879d916)
 
 ## Using BBCode and Special FX
 This dialogue manager has been made compatible with BBCode... you can add special FX by using tags such as [color=blue][tornado][shake][wave][rainbow] or [fade], make sure you close the tabs with [/yourbbcode] after using a tag; otherwise the system will crash (at least on 1.6). Additionally, I've added new tags for you to experiment with:
@@ -49,7 +55,9 @@ This dialogue manager has been made compatible with BBCode... you can add specia
 12. woo: [woo scale=1.0 freq=8.0][/woo]
 
 _*Some of these FXs will need a monospaced font to display correctly._
-[![Effect Preview]](https://streamable.com/ev4k4a)
+
+https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/da9b9f7d-8781-4243-8e4e-ae86d96403ad
+
 
 ##How to use Dialogue Transitions
  - v1.6 supports two kinds of transitions: Wait and Console; you can alternate among them or completely disable them by selecting TransitionType in the 
