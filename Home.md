@@ -4,6 +4,7 @@ _⚠️ Note: Dialogue Nodes for C# is a fork of Nagi's Dialogue Nodes which mak
 ## Introduction
 Dialogue Nodes is a plugin made for the Godot game engine to assist in the creation of branching dialogues and display the dialogues in your games. The plugin adds a new editor tab which you would use for creating, editing, and testing your dialogues. Additionally, the plugin also introduces a new Node: DialogueBox, which you can add to your scene to display dialogues in your game. The focus of this plugin is to keep the process of adding dialogues to your game as intuitive, simple, and straightforward as can be.
 
+
 ## Installation And Setup
 The installation might be a bit tricky and you need to rely on version control to make this work... after copying and pasting the plugin into your project, Godot might complain about missing classes... that happens because Godot is attempting to load an addon that isn't compiled (we are using C#, and we need to compile the addon!). Make sure you don't open any addon-related scene before compiling, otherwise, scenes that contain serialized exposed fields might lose their references; that is a Godot bug that I hope gets solved, so if you step into some missing classes or signal error or null references when loading the addon.. check that the addon scenes didn't lose their references, try to use version control to recover the addon's original state if that's the case.
 
@@ -18,9 +19,9 @@ The installation might be a bit tricky and you need to rely on version control t
 8. Done!
 
 ![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/76d92706-d710-477a-bee1-26106b34b5fe)
-
 Copy the addons folder from the download to your project's root project.
 If you want to explore the ready-made examples, copy the examples folder as well.
+
 
 ## How to create your dialogues in the editor
 1. Once the plugin has been enabled, open the Dialogue Nodes tab
@@ -28,6 +29,7 @@ If you want to explore the ready-made examples, copy the examples folder as well
 3. Try opening one of the Resource files contained in the examples folder to learn how it works.
 
 ![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/416ff742-fd61-4924-a301-3e03545e1c55)
+
 
 ## How to use it in your Game
 You can explore the Demo scene within the example folder to learn how to use this tool. However, usage is pretty straightforward:
@@ -37,6 +39,7 @@ You can explore the Demo scene within the example folder to learn how to use thi
 4. (Optional) Start() accepts two parameters: a DialogueData file and a DialogueID, leaving these values blank will make the system read the default values defined in the DialogueBox exposed fields in the inspector, but you can always pass your own DialogueData or ID programmatically.
 
 ![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/1d97b1ed-4784-4341-8a68-ef014879d916)
+
 
 ## Using BBCode and Special FX
 This dialogue manager has been made compatible with BBCode... you can add special FX by using tags such as [color=blue][tornado][shake][wave][rainbow] or [fade], make sure you close the tabs with [/yourbbcode] after using a tag; otherwise the system will crash (at least on 1.6). Additionally, I've added new tags for you to experiment with:
@@ -67,6 +70,7 @@ DialogueBox instance.
 
 ![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/7e40fc25-53d2-479b-8b8c-126db7f38aec)
 
+
 ## How to use Internal Variables
 One of the cool features of the original addon was the ability to create variables and get or set their values while the dialogue was running. I've ported that feature to C# with the difference of having to include static types, meaning that you need to declare the variables on the editor before using them:
 
@@ -84,12 +88,12 @@ _*Be aware that C# uses static types and you can't assign a value of a different
 
 ConditionalNodes work similarly, you can use internal variables to check for conditions but if the variables are of a different type, the condition will return false.
 
+
 ## How to use External Variables
-External variables work similarly to internal variables, with the exception that you need to let the dialogue manager know about them before calling them.
-If you analyze the Demo.cs script, you will see that right after initializing the dialogueBox I call: `dialogueBox.AddExternalVariable(externalVariablesDemo)`. externalVariablesDemo is just a random class containing some public fields that I can access within my dialogues using {{}} right after calling AddExternalVariable:
+External variables function similarly to internal variables, with the distinction that you must inform the dialogue manager about them before utilizing them. Upon examining the Demo.cs script, you'll notice that immediately after initializing the dialogueBox, I invoke: dialogueBox.AddExternalVariable(externalVariablesDemo). The externalVariablesDemo is merely a random class containing several public fields accessible within my dialogues through {{}} after calling AddExternalVariable:
 
 ![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/edec32e1-c78e-4e5d-be25-8f50f36de8ee)
 
 As you can see, I can also use SetNode to set an external variable or ConditionalNodes to check against an external variable.
 
-I've also added the method ClearExternalVariables() as part of DialogueManager.cs to reset the dictionary. Every time the system detects the key {{, it will check for both internal and external variables... is it wise to only load the dictionary with the values you need to make the system work faster.
+I've also added the method ClearExternalVariables() as part of DialogueManager.cs to reset the dictionary. Every time the system detects the key {{, it will check for both internal and external variables... is it wise to clear the dictionary if you think you don't need access to external variables anymore.
