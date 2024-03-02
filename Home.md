@@ -84,3 +84,12 @@ _*Be aware that C# uses static types and you can't assign a value of a different
 
 ConditionalNodes work similarly, you can use internal variables to check for conditions but if the variables are of a different type, the condition will return false.
 
+## How to use External Variables
+External variables work similarly to internal variables, with the exception that you need to let the dialogue manager know about them before calling them.
+If you analyze the Demo.cs script, you will see that right after initializing the dialogueBox I call: `dialogueBox.AddExternalVariable(externalVariablesDemo)`. externalVariablesDemo is just a random class containing some public fields that I can access within my dialogues using {{}} right after calling AddExternalVariable:
+
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/edec32e1-c78e-4e5d-be25-8f50f36de8ee)
+
+As you can see, I can also use SetNode to set an external variable or ConditionalNodes to check against an external variable.
+
+I've also added the method ClearExternalVariables() as part of DialogueManager.cs to reset the dictionary. Every time the system detects the key {{, it will check for both internal and external variables... is it wise to only load the dictionary with the values you need to make the system work faster.
