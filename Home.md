@@ -21,14 +21,40 @@ Copy the addons folder from the download to your project's root project.
 If you want to explore the ready-made examples, copy the examples folder as well.
 
 ## How to create your dialogues in the editor
-1 - Once the plugin has been enabled, open the Dialogue Nodes tab
-2 - Now you can either create a new dialogue or open an existing one by clicking on File > New Tree or File > Open...
-3 - Try opening one of the Resource files contained in the examples folder to learn how it works.
+1. Once the plugin has been enabled, open the Dialogue Nodes tab
+2. Now you can either create a new dialogue or open an existing one by clicking on File > New Tree or File > Open...
+3. Try opening one of the Resource files contained in the examples folder to learn how it works.
 
 ## How to use it in your Game
 You can explore the Demo scene within the example folder to learn how to use this tool. However, usage is pretty straightforward:
-1 - Instantiate a DialogueBox scene to get access to the dialogue manager.
-2 - Make sure you call Initialize() from the DialogueManager class while loading your scene.
-3 - Now you can run your dialogue by calling Start().
-4 - (Optional) Start() accepts two parameters: a DialogueData file and a DialogueID, leaving these values blank will make the system read the default values defined in the DialogueBox exposed fields in the inspector, but you can always pass your own DialogueData or ID programmatically.
+1. Instantiate a DialogueBox scene to get access to the dialogue manager.
+2. Make sure you call Initialize() from the DialogueManager class while loading your scene.
+3. Now you can run your dialogue by calling Start().
+4. (Optional) Start() accepts two parameters: a DialogueData file and a DialogueID, leaving these values blank will make the system read the default values defined in the DialogueBox exposed fields in the inspector, but you can always pass your own DialogueData or ID programmatically.
 
+## Using BBCode and Special FX
+This dialogue manager has been made compatible with BBCode... you can add special FX by using tags such as [color=blue][tornado][shake][wave][rainbow] or [fade], make sure you close the tabs with [/yourbbcode] after using a tag; otherwise the system will crash (at least on 1.6). Additionally, I've added new tags for you to experiment with:
+
+1. colormod: [colormod color=red][/colormod]
+2. cuss: [cuss][/cuss]
+3. ghost: [ghost][/ghost]
+4. heart: [heart scale=1.0 freq=8.0][/heart]
+5. jump: [jump angle=3.141][/jump]
+6. l33t: [l33t][/l33t]
+7. nervous: [nervous scale=1.0 freq=8.0][/nervous]
+8. number: [number][/number]
+9. rain: [rain][/rain]
+10. sparkle: [sparkle c1=red c2=yellow c3=blue][/sparkle]
+11. uWu: [uwu][/uwu]
+12. woo: [woo scale=1.0 freq=8.0][/woo]
+
+_*Some of these FXs will need a monospaced font to display correctly._
+[![Effect Preview]](https://streamable.com/ev4k4a)
+
+##How to use Dialogue Transitions
+ - v1.6 supports two kinds of transitions: Wait and Console; you can alternate among them or completely disable them by selecting TransitionType in the 
+DialogueBox instance. 
+ - You can choose whether you want to make a small pause during punctuation or not by setting the PunctuationPause value (set it to 0 to disable that option).
+ - Set the text speed by setting Text Speed
+
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/7e40fc25-53d2-479b-8b8c-126db7f38aec)
