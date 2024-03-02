@@ -59,10 +59,28 @@ _*Some of these FXs will need a monospaced font to display correctly._
 https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/da9b9f7d-8781-4243-8e4e-ae86d96403ad
 
 
-##How to use Dialogue Transitions
+## How to use Dialogue Transitions
  - v1.6 supports two kinds of transitions: Wait and Console; you can alternate among them or completely disable them by selecting TransitionType in the 
 DialogueBox instance. 
  - You can choose whether you want to make a small pause during punctuation or not by setting the PunctuationPause value (set it to 0 to disable that option).
  - Set the text speed by setting Text Speed
 
 ![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/7e40fc25-53d2-479b-8b8c-126db7f38aec)
+
+## How to use Internal Variables
+One of the cool features of the original addon was the ability to create variables and get or set their values while the dialogue was running. I've ported that feature to C# with the difference of having to include static types, meaning that you need to declare the variables on the editor before using them:
+
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/7b3e27fa-8bbf-4269-8474-ec483e8e9fab)
+
+As you can see in the example, under Variables I've declared two variables Coin and Name which I'm able to call by using {{}}, in this case {{Name}} will cast "Germán" while {{Coin}} will cast 50.
+
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/fe89af59-561c-42f9-9872-622061f0bc3b)
+
+Similarly, you can use the SetNode to change the value of an internal variable:
+
+![image](https://github.com/germanbv/DialogueNodesForCSharp/assets/72418115/ad2b903b-9735-403f-82b8-b7373f769a35)
+
+_*Be aware that C# uses static types and you can't assign a value of a different type to a variable, so, if your variable is a string assigning an integer will throw an error._
+
+ConditionalNodes work similarly, you can use internal variables to check for conditions but if the variables are of a different type, the condition will return false.
+
