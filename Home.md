@@ -42,7 +42,7 @@ You can explore the Demo scene within the example folder to learn how to use thi
 
 
 ## Using BBCode and Special FX
-This dialogue manager has been made compatible with BBCode... you can add special FX by using tags such as [color=blue][tornado][shake][wave][rainbow] or [fade], make sure you close the tabs with [/yourbbcode] after using a tag; otherwise the system will crash (at least on 1.6). Additionally, I've added new tags for you to experiment with:
+This dialogue manager has been made compatible with BBCode... you can add special FX by using tags such as [color=blue][tornado][shake][wave][rainbow] or [fade]. Additionally, I've added new tags for you to experiment with:
 
 1. colormod: [colormod color=red][/colormod]
 2. cuss: [cuss][/cuss]
